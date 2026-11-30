@@ -2,7 +2,7 @@
 # **ULTRA: A Query-Length-Adaptive Routing Framework for Dual-Embedding-Based Semantic News Recommendation in Urdu**
 
 ## **Overview**
-This repository contains the implementation and supporting resources for ULTRA, a query-length-adaptive routing framework for semantic news recommendation in the Urdu language.
+This repository contains the implementation and supporting resources for ULTRA, a query-length-adaptive routing framework for semantic news recommendation in the Urdu language.Recommendation here means content-based related-item retrieval.
 
 ULTRA employs a dual-embedding architecture that represents news articles using two complementary semantic representations: headline embeddings and full-content embeddings. A query-length-adaptive routing mechanism determines which representation should be used based on the length of the input query. Short queries are routed to the headline embedding pathway, whereas longer queries are routed to the full-content embedding pathway. This design aims to improve the suitability of semantic representations for queries of different lengths while maintaining computational efficiency.
 
@@ -31,7 +31,7 @@ The architecture consists of two main processing pathways:
    - Applies PCA 128D reduction
    - Captures richer contextual information
 
-The routing mechanism dynamically selects the appropriate pathway based on query length, ensuring optimal performance and efficiency.
+The routing mechanism dynamically selects the appropriate pathway based on query length, aims to support optimal performance and efficiency.
 
 ## **Dataset**
 The experiments use the Urdu News Dataset, originally obtained from Kaggle:
@@ -184,7 +184,7 @@ This dual-representation strategy enables the system to select an embedding spac
 ---
 
 ## **Query-Length-Adaptive Routing**
-The central component of ULTRA is a query-length-adaptive routing mechanism. The mechanism uses query length as a routing signal to select between the headline and full-content embedding pathways. A threshold **θ = 150 characters** (selected based on the distribution of headline lengths in the corpus) is used:
+The central component of ULTRA is a query-length-adaptive routing mechanism. The mechanism uses query length as a routing signal to select between the headline and full-content embedding pathways. A threshold **θ = 150 characters** is used which is derived from the target corpus as the longest headline, θ_dyn = max ℓ(hᵢ) (150 characters here). The rule adapts to each corpus; as a maximum, it is sensitive to outlier headlines, and outlier-robust variants (e.g., median or a high percentile) are left to future work:
 
 - **Short query (ℓ(q) < θ)** → Headline embedding pathway (CLS pooling + PCA 64D)
 - **Long query (ℓ(q) ≥ θ)** → Full-content embedding pathway (Mean pooling + PCA 128D)
@@ -194,7 +194,7 @@ The underlying motivation is that short queries may be better aligned with conci
 ---
 
 ## **Dimensionality Reduction**
-To reduce the computational and storage requirements associated with high-dimensional transformer embeddings (768D), dimensionality-reduction experiments are conducted. Four methods were evaluated:
+To reduce the computational and storage requirements associated with high-dimensional transformer embeddings (768D), dimensionality-reduction experiments are conducted. Three methods were evaluated:
 
 - **PCA** (Principal Component Analysis)
 - **UMAP** (Uniform Manifold Approximation and Projection)
