@@ -37,7 +37,7 @@ The routing mechanism dynamically selects the appropriate pathway based on query
 The experiments use the Urdu News Dataset, originally obtained from Kaggle:
 
 - **Dataset:** Urdu News Dataset
-- **Original dataset source:** Mendeley Data
+- **Source accessed:** Kaggle
 - **Kaggle distribution:** https://www.kaggle.com/datasets/saurabhshahane/urdu-news-dataset
 - **Original license:** CC BY 4.0
 
